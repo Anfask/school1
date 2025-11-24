@@ -76,6 +76,13 @@ function addElderSibling() {
   `;
   
   container.appendChild(newCard);
+  
+  // Show remove buttons on all cards if there's more than one
+  if (container.querySelectorAll('.sibling-card').length > 1) {
+    container.querySelectorAll('.btn-remove-sibling').forEach(btn => {
+      btn.style.display = 'flex';
+    });
+  }
 }
 
 // Remove Elder Sibling
@@ -86,6 +93,13 @@ function removeElderSibling(index) {
   if (cards.length > 1) {
     cards[index].remove();
     updateSiblingNumbers('elder');
+    
+    // Hide remove buttons if only one card remains
+    if (container.querySelectorAll('.sibling-card').length === 1) {
+      container.querySelectorAll('.btn-remove-sibling').forEach(btn => {
+        btn.style.display = 'none';
+      });
+    }
   } else {
     alert('At least one sibling entry is required');
   }
@@ -122,6 +136,13 @@ function addYoungerSibling() {
   `;
   
   container.appendChild(newCard);
+  
+  // Show remove buttons on all cards if there's more than one
+  if (container.querySelectorAll('.sibling-card').length > 1) {
+    container.querySelectorAll('.btn-remove-sibling').forEach(btn => {
+      btn.style.display = 'flex';
+    });
+  }
 }
 
 // Remove Younger Sibling
@@ -132,6 +153,13 @@ function removeYoungerSibling(index) {
   if (cards.length > 1) {
     cards[index].remove();
     updateSiblingNumbers('younger');
+    
+    // Hide remove buttons if only one card remains
+    if (container.querySelectorAll('.sibling-card').length === 1) {
+      container.querySelectorAll('.btn-remove-sibling').forEach(btn => {
+        btn.style.display = 'none';
+      });
+    }
   } else {
     alert('At least one sibling entry is required');
   }

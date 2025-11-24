@@ -14,7 +14,9 @@
   <header>
     <div class="header-content">
       <div class="header-left">
-        <div class="header-icon">🎓</div>
+        <div class="header-logo">
+          <img src="logo.png" alt="School Logo" class="logo-image">
+        </div>
         <div class="header-text">
           <h1>Student Registration</h1>
           <p>Complete your profile information</p>
@@ -30,11 +32,6 @@
 
   <div class="container">
     <div class="form-wrapper">
-      <!-- Firebase Status Indicator -->
-      <div id="firebaseStatus" class="status-indicator">
-        <span class="status-dot"></span>
-        <span class="status-text">Connecting to database...</span>
-      </div>
 
       <!-- Section 1 -->
       <div class="form-section active" id="section1">
@@ -128,12 +125,11 @@
         <div class="sibling-section">
           <div class="sibling-header">
             <h3 class="sub-title">Elder Siblings</h3>
-            <button type="button" class="btn-add-sibling" onclick="addElderSibling()">+ Add Sibling</button>
           </div>
           <div id="elderSiblingsContainer">
             <div class="sibling-card" data-index="0">
               <div class="sibling-card-header">
-                <span class="sibling-number">Elder Sibling 1</span>
+                <span class="sibling-number">Elder Sibling (Brother/Sister)</span>
                 <button type="button" class="btn-remove-sibling" onclick="removeElderSibling(0)" style="display:none;">✕</button>
               </div>
               <div class="grid">
@@ -152,17 +148,22 @@
               </div>
             </div>
           </div>
+          <div class="sibling-footer">
+            <button type="button" class="btn-add-sibling" onclick="addElderSibling()">
+              <span class="btn-icon">+</span>
+              Add Elder Sibling
+            </button>
+          </div>
         </div>
 
         <div class="sub-section sibling-section">
           <div class="sibling-header">
             <h3 class="sub-title">Younger Siblings</h3>
-            <button type="button" class="btn-add-sibling" onclick="addYoungerSibling()">+ Add Sibling</button>
           </div>
           <div id="youngerSiblingsContainer">
             <div class="sibling-card" data-index="0">
               <div class="sibling-card-header">
-                <span class="sibling-number">Younger Sibling 1</span>
+                <span class="sibling-number">Younger Sibling (Brother/Sister)</span>
                 <button type="button" class="btn-remove-sibling" onclick="removeYoungerSibling(0)" style="display:none;">✕</button>
               </div>
               <div class="grid two">
@@ -180,6 +181,12 @@
                 </div>
               </div>
             </div>
+          </div>
+          <div class="sibling-footer">
+            <button type="button" class="btn-add-sibling" onclick="addYoungerSibling()">
+              <span class="btn-icon">+</span>
+              Add Younger Sibling
+            </button>
           </div>
         </div>
       </div>

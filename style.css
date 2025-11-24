@@ -43,16 +43,23 @@ header {
   gap: 15px;
 }
 
-.header-icon {
+.header-logo {
   width: 48px;
   height: 48px;
-  background-color: #3b82f6;
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
-  color: white;
+  overflow: hidden;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
 }
 
 .header-text h1 {
@@ -179,6 +186,11 @@ header {
     gap: 15px;
     text-align: center;
   }
+  
+  .header-logo {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 /* Form Group */
@@ -193,6 +205,11 @@ header {
   font-weight: 600;
   margin-bottom: 8px;
   text-transform: capitalize;
+}
+
+.form-group label::after {
+  content: ' *';
+  color: #dc2626;
 }
 
 .form-group input,
@@ -240,6 +257,19 @@ header {
   background-repeat: no-repeat;
   background-position: right 12px center;
   padding-right: 40px;
+}
+
+/* Form validation styles */
+.form-group input:invalid,
+.form-group select:invalid,
+.form-group textarea:invalid {
+  border-color: #fecaca;
+}
+
+.form-group input:valid,
+.form-group select:valid,
+.form-group textarea:valid {
+  border-color: #bbf7d0;
 }
 
 /* Sub Section */
@@ -330,6 +360,16 @@ button {
   background: #059669;
 }
 
+.btn-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-submit:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
 /* Success Screen */
 .success-screen {
   display: none;
@@ -408,6 +448,21 @@ button {
   font-size: 16px;
 }
 
+/* Success details */
+.success-details {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 15px;
+}
+
+.success-details strong {
+  color: #059669;
+  display: block;
+  margin-bottom: 5px;
+}
+
 /* Progress indicator */
 .progress-bar {
   display: flex;
@@ -434,7 +489,7 @@ button {
   background: #10b981;
 }
 
-/* Sibling Cards */
+/* Sibling Sections */
 .sibling-section {
   margin: 30px 0;
 }
@@ -442,38 +497,56 @@ button {
 .sibling-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   margin-bottom: 20px;
   padding-bottom: 15px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.sibling-footer {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: center;
 }
 
 .btn-add-sibling {
-  padding: 10px 20px;
+  padding: 12px 24px;
   background: #f8fafc;
-  border: 1px solid #cbd5e1;
+  border: 2px dashed #cbd5e1;
   color: #475569;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  width: 100%;
+  max-width: 200px;
+  justify-content: center;
 }
 
 .btn-add-sibling:hover {
   background: #f1f5f9;
   border-color: #94a3b8;
+  color: #334155;
+  transform: translateY(-2px);
 }
 
+.btn-icon {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Sibling Cards */
 .sibling-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
-  padding: 24px;
-  margin-bottom: 20px;
+  padding: 20px;
+  margin-bottom: 16px;
   transition: all 0.3s ease;
   animation: slideIn 0.3s ease-out;
 }
@@ -492,13 +565,14 @@ button {
 .sibling-card:hover {
   background: #f1f5f9;
   border-color: #cbd5e1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .sibling-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   padding-bottom: 12px;
   border-bottom: 1px solid #e2e8f0;
 }
@@ -517,8 +591,8 @@ button {
   border: 1px solid #fecaca;
   color: #dc2626;
   border-radius: 6px;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
   display: flex;
@@ -531,38 +605,17 @@ button {
 .btn-remove-sibling:hover {
   background: #fecaca;
   border-color: #f87171;
+  transform: scale(1.05);
+}
+
+/* Show remove button when there are multiple siblings */
+.sibling-card:not(:only-child) .btn-remove-sibling {
+  display: flex !important;
 }
 
 .sibling-card .grid {
   margin-bottom: 0;
 }
-
-/* Error Message */
-.error-message {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #dc2626;
-  padding: 12px 16px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  font-size: 14px;
-}
-
-.loading {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Add these new styles to your existing CSS file */
 
 /* Firebase Status Indicator */
 .status-indicator {
@@ -612,56 +665,29 @@ button {
   50% { opacity: 0.5; }
 }
 
-/* Required field indicator */
-.form-group label::after {
-  content: ' *';
+/* Error Message */
+.error-message {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
   color: #dc2626;
-  opacity: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
 }
 
-.form-group input:required + label::after,
-.form-group select:required + label::after,
-.form-group textarea:required + label::after {
-  opacity: 1;
+.loading {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
 }
 
-/* Form validation styles */
-.form-group input:invalid,
-.form-group select:invalid,
-.form-group textarea:invalid {
-  border-color: #fecaca;
-}
-
-.form-group input:valid,
-.form-group select:valid,
-.form-group textarea:valid {
-  border-color: #bbf7d0;
-}
-
-/* Success details */
-.success-details {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-radius: 6px;
-  padding: 12px;
-  margin-top: 15px;
-}
-
-.success-details strong {
-  color: #059669;
-  display: block;
-  margin-bottom: 5px;
-}
-
-/* Loading states */
-.btn-submit:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-.btn-submit:disabled:hover {
-  transform: none;
-  box-shadow: none;
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 /* Database status in header */
