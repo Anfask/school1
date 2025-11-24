@@ -47,26 +47,6 @@ header {
   min-width: 250px;
 }
 
-.header-logo {
-  width: 48px;
-  height: 48px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  flex-shrink: 0;
-}
-
-.logo-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 4px;
-}
-
 .header-text {
   flex: 1;
   min-width: 0;
@@ -214,10 +194,10 @@ header {
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   color: #334155;
-  font-size: 16px; /* Better for mobile */
+  font-size: 16px;
   transition: all 0.3s ease;
   font-family: inherit;
-  -webkit-appearance: none; /* Better iOS styling */
+  -webkit-appearance: none;
 }
 
 .form-group input::placeholder,
@@ -300,8 +280,6 @@ header {
   margin-top: 40px;
   padding-top: 30px;
   border-top: 1px solid #e2e8f0;
-  flex-wrap: wrap;
-  gap: 20px;
 }
 
 .nav-buttons {
@@ -309,6 +287,8 @@ header {
   gap: 12px;
   width: 100%;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 button {
@@ -324,7 +304,7 @@ button {
   gap: 8px;
   flex: 1;
   justify-content: center;
-  min-height: 48px; /* Better touch target */
+  min-height: 48px;
 }
 
 .btn-prev {
@@ -332,6 +312,7 @@ button {
   color: #64748b;
   border: 1px solid #cbd5e1;
   order: 1;
+  max-width: 120px;
 }
 
 .btn-prev:hover:not(:disabled) {
@@ -348,6 +329,7 @@ button {
   background: #3b82f6;
   color: white;
   order: 3;
+  max-width: 120px;
 }
 
 .btn-next:hover {
@@ -358,6 +340,7 @@ button {
   background: #10b981;
   color: white;
   order: 3;
+  max-width: 120px;
 }
 
 .btn-submit:hover {
@@ -379,9 +362,9 @@ button {
   display: flex;
   gap: 8px;
   justify-content: center;
-  margin-top: 10px;
   order: 2;
-  width: 100%;
+  flex: 1;
+  max-width: 200px;
 }
 
 .progress-dot {
@@ -705,30 +688,6 @@ button {
   to { transform: rotate(360deg); }
 }
 
-/* Database status in header */
-.database-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: #64748b;
-}
-
-.database-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #94a3b8;
-}
-
-.database-status.connected .database-dot {
-  background: #10b981;
-}
-
-.database-status.error .database-dot {
-  background: #dc2626;
-}
-
 /* ===== MOBILE RESPONSIVE STYLES ===== */
 @media (max-width: 768px) {
   .container {
@@ -747,12 +706,6 @@ button {
     text-align: center;
     gap: 12px;
     width: 100%;
-  }
-
-  .header-logo {
-    width: 60px;
-    height: 60px;
-    align-self: center;
   }
 
   .header-text h1 {
@@ -799,7 +752,7 @@ button {
   .form-group select,
   .form-group textarea {
     padding: 16px;
-    font-size: 16px; /* Prevents zoom on iOS */
+    font-size: 16px;
   }
 
   .sub-section {
@@ -810,12 +763,11 @@ button {
   .form-nav {
     margin-top: 30px;
     padding-top: 25px;
-    gap: 15px;
   }
 
   .nav-buttons {
     flex-direction: column;
-    gap: 12px;
+    gap: 15px;
   }
 
   button {
@@ -823,11 +775,20 @@ button {
     font-size: 16px;
     width: 100%;
     min-height: 52px;
+    max-width: none;
+  }
+
+  .btn-prev,
+  .btn-next,
+  .btn-submit {
+    max-width: none;
+    order: unset;
   }
 
   .progress-bar {
-    order: 3;
-    margin-top: 0;
+    order: unset;
+    max-width: none;
+    margin-top: 10px;
   }
 
   .sibling-card {
@@ -879,11 +840,6 @@ button {
 
   .header-content {
     padding: 12px;
-  }
-
-  .header-logo {
-    width: 50px;
-    height: 50px;
   }
 
   .header-text h1 {
@@ -990,14 +946,6 @@ button {
   button {
     padding: 12px 16px;
     min-height: 44px;
-  }
-}
-
-/* High-resolution displays */
-@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-  .logo-image {
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
   }
 }
 
