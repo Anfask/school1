@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="header-left">
+        <div class="header-icon">🎓</div>
+        <div class="header-text">
+          <h1>Student Registration</h1>
+          <p>Complete your profile information</p>
+        </div>
+      </div>
+      <div class="section-buttons">
+        <button class="section-btn active" onclick="goToSection(1)">1</button>
+        <button class="section-btn" onclick="goToSection(2)">2</button>
+        <button class="section-btn" onclick="goToSection(3)">3</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="form-wrapper">
+      <!-- Firebase Status Indicator -->
+      <div id="firebaseStatus" class="status-indicator">
+        <span class="status-dot"></span>
+        <span class="status-text">Connecting to database...</span>
+      </div>
+
+      <!-- Section 1 -->
+      <div class="form-section active" id="section1">
+        <h2 class="section-title">Personal Information</h2>
+        
+        <div class="grid">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="class">Class *</label>
+            <select id="class" required>
+              <option value="">Select Class</option>
+              <option value="9 A">9 A</option>
+              <option value="9 B">9 B</option>
+              <option value="9 C">9 C</option>
+              <option value="9 D">9 D</option>
+              <option value="9 E">9 E</option>
+              <option value="10 A">10 A</option>
+              <option value="10 B">10 B</option>
+              <option value="10 C">10 C</option>
+              <option value="10 D">10 D</option>
+              <option value="S1">S1</option>
+              <option value="H1">H1</option>
+              <option value="S2">S2</option>
+              <option value="H2">H2</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="form-group">
+            <label for="mobileNumber">Mobile Number *</label>
+            <input type="tel" id="mobileNumber" placeholder="+91..." required>
+          </div>
+          <div class="form-group">
+            <label for="whatsappNumber">WhatsApp Number *</label>
+            <input type="tel" id="whatsappNumber" placeholder="+91..." required>
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label for="address">Address *</label>
+          <textarea id="address" placeholder="Enter your complete address" required></textarea>
+        </div>
+
+        <!-- Father's Details -->
+        <div class="sub-section">
+          <h3 class="sub-title">Father's Details</h3>
+          <div class="grid">
+            <div class="form-group">
+              <label for="fatherName">Father's Name *</label>
+              <input type="text" id="fatherName" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+              <label for="fatherJobDesignation">Job & Designation *</label>
+              <input type="text" id="fatherJobDesignation" placeholder="e.g., Engineer" required>
+            </div>
+            <div class="form-group">
+              <label for="fatherMobileNumber">Father's Mobile *</label>
+              <input type="tel" id="fatherMobileNumber" placeholder="+91..." required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mother's Details -->
+        <div class="sub-section">
+          <h3 class="sub-title">Mother's Details</h3>
+          <div class="grid">
+            <div class="form-group">
+              <label for="motherName">Mother's Name *</label>
+              <input type="text" id="motherName" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+              <label for="motherJobDesignation">Job & Designation *</label>
+              <input type="text" id="motherJobDesignation" placeholder="e.g., Doctor" required>
+            </div>
+            <div class="form-group">
+              <label for="motherMobileNumber">Mother's Mobile *</label>
+              <input type="tel" id="motherMobileNumber" placeholder="+91..." required>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="form-section" id="section2">
+        <h2 class="section-title">Family Information</h2>
+        
+        <div class="sibling-section">
+          <div class="sibling-header">
+            <h3 class="sub-title">Elder Siblings</h3>
+            <button type="button" class="btn-add-sibling" onclick="addElderSibling()">+ Add Sibling</button>
+          </div>
+          <div id="elderSiblingsContainer">
+            <div class="sibling-card" data-index="0">
+              <div class="sibling-card-header">
+                <span class="sibling-number">Elder Sibling 1</span>
+                <button type="button" class="btn-remove-sibling" onclick="removeElderSibling(0)" style="display:none;">✕</button>
+              </div>
+              <div class="grid">
+                <div class="form-group">
+                  <label>Name</label>
+                  <input type="text" class="elderSiblingName" placeholder="Sibling name">
+                </div>
+                <div class="form-group">
+                  <label>Occupation</label>
+                  <input type="text" class="elderSiblingJob" placeholder="Occupation">
+                </div>
+                <div class="form-group">
+                  <label>Mobile</label>
+                  <input type="tel" class="elderSiblingMobile" placeholder="+91...">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-section sibling-section">
+          <div class="sibling-header">
+            <h3 class="sub-title">Younger Siblings</h3>
+            <button type="button" class="btn-add-sibling" onclick="addYoungerSibling()">+ Add Sibling</button>
+          </div>
+          <div id="youngerSiblingsContainer">
+            <div class="sibling-card" data-index="0">
+              <div class="sibling-card-header">
+                <span class="sibling-number">Younger Sibling 1</span>
+                <button type="button" class="btn-remove-sibling" onclick="removeYoungerSibling(0)" style="display:none;">✕</button>
+              </div>
+              <div class="grid two">
+                <div class="form-group">
+                  <label>Name</label>
+                  <input type="text" class="youngerSiblingName" placeholder="Sibling name">
+                </div>
+                <div class="form-group">
+                  <label>School</label>
+                  <input type="text" class="youngerSiblingSchool" placeholder="School name">
+                </div>
+                <div class="form-group">
+                  <label>Class</label>
+                  <input type="text" class="youngerSiblingClass" placeholder="Class">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="form-section" id="section3">
+        <h2 class="section-title">Interests & Talents</h2>
+        
+        <div class="form-group full">
+          <label for="lifeAim">Life Aim</label>
+          <textarea id="lifeAim" placeholder="What do you aspire to become?"></textarea>
+        </div>
+
+        <div class="form-group full">
+          <label for="hobbies">Hobbies</label>
+          <textarea id="hobbies" placeholder="What do you enjoy doing in your free time?"></textarea>
+        </div>
+
+        <div class="grid two">
+          <div>
+            <h3 class="sub-title">Favourite Subjects</h3>
+            <div id="favouriteSubjectsContainer">
+              <div class="form-group">
+                <input type="text" class="favouriteSubject" placeholder="Subject 1">
+              </div>
+              <div class="form-group">
+                <input type="text" class="favouriteSubject" placeholder="Subject 2">
+              </div>
+              <div class="form-group">
+                <input type="text" class="favouriteSubject" placeholder="Subject 3">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="sub-title">Special Talents</h3>
+            <div id="specialTalentsContainer">
+              <div class="form-group">
+                <input type="text" class="specialTalent" placeholder="Talent 1">
+              </div>
+              <div class="form-group">
+                <input type="text" class="specialTalent" placeholder="Talent 2">
+              </div>
+              <div class="form-group">
+                <input type="text" class="specialTalent" placeholder="Talent 3">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group full" style="margin-top: 30px;">
+          <h3 class="sub-title">Sports & Activities</h3>
+          <div id="sportsContainer">
+            <div class="form-group">
+              <input type="text" class="sportsTalent" placeholder="Sport or activity 1">
+            </div>
+            <div class="form-group">
+              <input type="text" class="sportsTalent" placeholder="Sport or activity 2">
+            </div>
+            <div class="form-group">
+              <input type="text" class="sportsTalent" placeholder="Sport or activity 3">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="form-nav">
+        <button class="btn-prev" id="prevBtn" onclick="prevSection()">← Previous</button>
+        <div class="progress-bar">
+          <div class="progress-dot active" id="dot1"></div>
+          <div class="progress-dot" id="dot2"></div>
+          <div class="progress-dot" id="dot3"></div>
+        </div>
+        <button class="btn-next" id="nextBtn" onclick="nextSection()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Screen -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h2>Registration Complete!</h2>
+      <p>Your student profile has been successfully submitted to the database.</p>
+      <div class="success-details" id="successDetails" style="margin-top: 20px; font-size: 14px; color: #64748b;">
+        <!-- Document ID will be displayed here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Configuration -->
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
