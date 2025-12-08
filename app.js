@@ -396,7 +396,7 @@ async function submitForm() {
   try {
     // Save to Firebase Firestore
     const docRef = await firebase.firestore()
-      .collection('students')
+      .collection('pared')
       .add(formData);
 
     console.log('Document written with ID:', docRef.id);
@@ -499,7 +499,7 @@ function resetForm() {
 async function exportStudentData() {
   try {
     const snapshot = await firebase.firestore()
-      .collection('students')
+      .collection('pared')
       .orderBy('createdAt', 'desc')
       .get();
     
